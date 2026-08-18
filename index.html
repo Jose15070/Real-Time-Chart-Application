@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flames of Elegance — Old Money Claude AI</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Highlight.js for Syntax Highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+  
+  <!-- Marked.js for Markdown Parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="old-money-theme">
+  <!-- Fire Animation Canvas Background -->
+  <canvas id="fire-canvas"></canvas>
+
+  <!-- Main Container -->
+  <div class="app-container">
+    
+    <!-- Top Navigation Header -->
+    <header class="app-header">
+      <div class="brand-container">
+        <div class="logo-crest">
+          <i class="fa-solid fa-fire-flame-curved flame-icon"></i>
+        </div>
+        <div class="brand-titles">
+          <h1>MAJESTY & CLAUDE</h1>
+          <span class="sub-brand">Old Money Edition • AI Suite</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="toggle-fire-btn" class="header-btn" title="Toggle Fire Effect">
+          <i class="fa-solid fa-fire"></i> Fire Particles: <span id="fire-status">ON</span>
+        </button>
+        <button id="open-note-modal-btn" class="header-btn gold-btn">
+          <i class="fa-solid fa-circle-plus"></i> Share Note (12h)
+        </button>
+      </div>
+    </header>
+
+    <!-- 12-Hour Ephemeral Notes Bar (Instagram Style) -->
+    <section class="notes-section">
+      <div class="notes-header">
+        <div class="notes-title">
+          <i class="fa-solid fa-bolt-lightning text-gold"></i>
+          <span>12-HOUR NOTES & WHISPERS</span>
+          <span class="badge-insta">EXPIRABLE</span>
+        </div>
+        <span class="notes-hint">Notes auto-delete 12 hours after posting</span>
+      </div>
+
+      <div class="notes-carousel" id="notes-carousel">
+        <!-- User Add Note Bubble -->
+        <div class="note-card create-note-card" id="add-note-card">
+          <div class="avatar-wrapper">
+            <div class="avatar user-avatar">YOU</div>
+            <div class="add-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <span class="note-username">Your Note</span>
+          <span class="note-time">Share thought</span>
+        </div>
+
+        <!-- Dynamic Notes injected by JS -->
+      </div>
+    </section>
+
+    <!-- Main Workspace Layout -->
+    <main class="workspace-main">
+      
+      <!-- Left Sidebar: Personas & Preset Prompts -->
+      <aside class="sidebar">
+        <div class="sidebar-block">
+          <h3 class="block-title"><i class="fa-solid fa-crown text-gold"></i> AI PERSONAS</h3>
+          <div class="persona-selector">
+            <div class="persona-option active" data-persona="claude">
+              <div class="persona-icon"><i class="fa-solid fa-brain"></i></div>
+              <div class="persona-info">
+                <h4>Claude Strategic</h4>
+                <p>Analytical, articulate & profound</p>
+              </div>
+            </div>
+
+            <div class="persona-option" data-persona="sage">
+              <div class="persona-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+              <div class="persona-info">
+                <h4>Old Money Sage</h4>
+                <p>Sophisticated advice & wealth wisdom</p>
+              </div>
+            </div>
+
+            <div class="persona-option" data-persona="architect">
+              <div class="persona-icon"><i class="fa-solid fa-code"></i></div>
+              <div class="persona-info">
+                <h4>Tech Architect</h4>
+                <p>High-performance code & systems</p>
+              </div>
+            </div>
+
+            <div class="persona-option" data-persona="bard">
+              <div class="persona-icon"><i class="fa-solid fa-scroll"></i></div>
+              <div class="persona-info">
+                <h4>Royal Wordsmith</h4>
+                <p>Poetry, letters & refined prose</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preset Quick Prompts -->
+        <div class="sidebar-block">
+          <h3 class="block-title"><i class="fa-solid fa-compass text-gold"></i> INSPIRATIONS</h3>
+          <div class="quick-prompts">
+            <button class="prompt-chip" data-prompt="Draft an elegant vision statement for an old-money luxury estate.">
+              <i class="fa-solid fa-building-columns"></i> Luxury Estate Vision
+            </button>
+            <button class="prompt-chip" data-prompt="Explain quantum mechanics with the grace of an 18th century aristocrat.">
+              <i class="fa-solid fa-atom"></i> Quantum Aristocracy
+            </button>
+            <button class="prompt-chip" data-prompt="Write a Python script to monitor wealth portfolios with high precision.">
+              <i class="fa-solid fa-chart-line"></i> Portfolio Monitor Code
+            </button>
+            <button class="prompt-chip" data-prompt="What are the timeless principles of etiquette and intellectual poise?">
+              <i class="fa-solid fa-book-bookmark"></i> Timeless Etiquette
+            </button>
+          </div>
+        </div>
+
+        <!-- Flame Controls & Audio -->
+        <div class="sidebar-block audio-controls-block">
+          <h3 class="block-title"><i class="fa-solid fa-sliders text-gold"></i> AMBIENCE</h3>
+          <div class="control-row">
+            <span>Voice Speech (TTS)</span>
+            <label class="switch">
+              <input type="checkbox" id="tts-toggle" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="control-row">
+            <span>Fire Ember Glow</span>
+            <input type="range" id="fire-intensity-slider" min="10" max="100" value="60">
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Chat Area -->
+      <section class="chat-section">
+        <!-- Chat Header -->
+        <div class="chat-header">
+          <div class="chat-title-wrapper">
+            <div class="status-indicator online"></div>
+            <div class="chat-model-info">
+              <h2 id="active-persona-title">Claude 3.5 Strategic Intelligence</h2>
+              <span class="chat-status-text">Active • Fire Aura Boosted</span>
+            </div>
+          </div>
+
+          <div class="chat-actions">
+            <button id="clear-chat-btn" class="icon-action-btn" title="Clear Conversation">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+            <button id="export-chat-btn" class="icon-action-btn" title="Export Log">
+              <i class="fa-solid fa-download"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat Messages Container -->
+        <div class="chat-messages" id="chat-messages">
+          <!-- Initial Welcome Message -->
+          <div class="message-row ai-message">
+            <div class="message-avatar">
+              <i class="fa-solid fa-fire-flame-curved"></i>
+            </div>
+            <div class="message-bubble">
+              <div class="message-header">
+                <span class="author-name">Claude • Old Money Edition</span>
+                <span class="message-timestamp">Just now</span>
+              </div>
+              <div class="message-body">
+                <p>Greetings. Welcome to <strong>Flames of Elegance</strong>. I stand ready to assist you with analytical precision, bespoke literary composition, or strategic advice framed in timeless old-money sophistication.</p>
+                <p>Feel free to share a <strong>12-Hour Ephemeral Note</strong> above or spark a conversation below.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator-row hidden" id="typing-indicator">
+          <div class="message-avatar">
+            <i class="fa-solid fa-fire-flame-curved flame-pulse"></i>
+          </div>
+          <div class="typing-bubble">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="typing-text">Claude is contemplating...</span>
+          </div>
+        </div>
+
+        <!-- Chat Input Bar -->
+        <div class="chat-input-wrapper">
+          <div class="chat-input-box">
+            <textarea id="chat-input" placeholder="Type your inquiry or command..." rows="1"></textarea>
+            <div class="input-tools">
+              <button id="voice-input-btn" class="tool-btn" title="Voice Input (Speech to Text)">
+                <i class="fa-solid fa-microphone"></i>
+              </button>
+              <button id="send-btn" class="send-btn">
+                <span>Send</span>
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+          <div class="input-footer">
+            <span class="keyboard-tip"><i class="fa-regular fa-keyboard"></i> Press <strong>Enter</strong> to send, <strong>Shift + Enter</strong> for line break</span>
+            <span class="model-badge"><i class="fa-solid fa-shield-halved"></i> Old Money AI Engine</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Note Creator Modal (Instagram 12h Note style) -->
+  <div class="modal-overlay hidden" id="note-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-paperclip text-gold"></i> Share a 12-Hour Note</h3>
+        <button class="close-modal-btn" id="close-note-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Share a quick thought or status update with the community. Notes disappear automatically after 12 hours.</p>
+        
+        <div class="form-group">
+          <label>Your Note (Max 60 characters):</label>
+          <div class="input-with-counter">
+            <input type="text" id="note-text-input" maxlength="60" placeholder="e.g. Enjoying espresso & reading classic literature ☕">
+            <span id="char-counter">0/60</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Mood / Emblem:</label>
+          <div class="mood-selector">
+            <button class="mood-chip active" data-mood="☕">☕ Coffee</button>
+            <button class="mood-chip" data-mood="🔥">🔥 Flame</button>
+            <button class="mood-chip" data-mood="👑">👑 Royalty</button>
+            <button class="mood-chip" data-mood="📜">📜 Wisdom</button>
+            <button class="mood-chip" data-mood="💼">💼 Wealth</button>
+          </div>
+        </div>
+
+        <div class="expiration-preview">
+          <i class="fa-regular fa-clock text-gold"></i>
+          <span>Will automatically expire in <strong>12 hours</strong> (<span id="expire-preview-time"></span>)</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancel-note-btn">Cancel</button>
+        <button class="btn btn-gold" id="submit-note-btn"><i class="fa-solid fa-share"></i> Post Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio elements for soft sound effects -->
+  <audio id="sound-send" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
+  <audio id="sound-receive" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+
+  <script src="fire-animation.js"></script>
+  <script src="notes-manager.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
